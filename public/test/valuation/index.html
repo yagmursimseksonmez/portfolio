@@ -1,0 +1,95 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=1280">
+<title>Prototype test</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="app.css">
+<style>
+body{background:var(--bg)} .screen{margin:0;min-height:100vh}
+select.field{appearance:none;width:100%;font:inherit;cursor:pointer}
+.clk{cursor:pointer} .ic.clk:hover{color:var(--green)}
+.msg{margin:0 0 14px;padding:10px 14px;border-radius:8px;background:#fdecec;color:#b42318;font-size:12px}
+.endscr{max-width:520px;margin:120px auto;text-align:center}.endscr h1{margin-bottom:10px}
+.flash{animation:flash 1.2s ease 2}@keyframes flash{50%{box-shadow:0 0 0 8px rgba(240,195,109,.55)}}
+tr.clk:hover td{background:#fafbfc}
+</style></head><body><div id="app"></div>
+<script>
+// Dummy data only. ?v=a = current design, ?v=b = redesign.
+const V = new URLSearchParams(location.search).get('v') === 'b' ? 'b' : 'a';
+const log = []; const t0 = Date.now();
+const ev = (name, data={}) => { log.push({t: Date.now()-t0, name, ...data}); try { localStorage.setItem('proto-log-'+V, JSON.stringify(log)); } catch(e){} };
+const SIDE = ['Dashboard','Portfolio','Patent Valuations','Go/Not Go Analysis','Commercialization','CRM','Patent Pitch','Reports'];
+const STEPS = ['Patent Information','Questionnaire','Quantitative DD (DD-1)','Qualitative DD (DD-2)','Business Strategy (DD-3)','Risk Assessment','Financial Assessment','Valuation Report'];
+const rows = [
+ {id:1,t:'Self-cleaning filter membrane for water treatment',a:'Northfield University',c:'2026-11-13 16:47',s:'65.5/100',r:'%5.1',n:'€23,800',d:97,st:8,m:0},
+ {id:2,t:'Slow-release coating for fertiliser granules',a:'Kestrel Agritech',c:'2026-11-13 16:37',d:49,st:4,m:0},
+ {id:3,t:'Tamper-evident closure cap for medicine bottles',a:null,c:'2026-09-05 15:34',d:3,st:1,m:2},
+ {id:4,t:'Low-noise drive circuit for electric scooters',a:'Halden Institute of Technology',c:'2026-08-10 15:52',s:'57.6/100',r:'%7.17',n:'€185,300',d:94,st:8,m:0},
+ {id:5,t:'Capacitive sensor for drip coffee machines',a:'Brightwater Appliances',c:'2026-08-10 15:51',d:12,st:1,m:1,target:true},
+ {id:6,t:null,a:null,c:'2026-08-10 15:50',d:0,st:1,m:7},
+ {id:7,t:'Low-noise drive circuit for electric scooters',a:'Halden Institute of Technology',c:'2026-08-10 15:49',d:46,st:4,m:0},
+];
+const isDone = r => r.st===8 && r.d>=90;
+const app = document.getElementById('app');
+const shell = (on, inner) => `<div class="screen"><aside class="side"><div class="logo">APP</div><nav class="nav">${SIDE.map(s=>`<a class="${s===on?'on':''}">${s}</a>`).join('')}</nav></aside><main class="main">${inner}</main></div>`;
+const icons = id => `<div class="icons"><span class="ic clk" title="Edit" data-open="${id}"></span><span class="ic" title="Move"></span><span class="ic" title="Delete"></span></div>`;
+
+function listA(){
+  const tr = rows.map(r=>`<tr><td><div class="title">${r.t||'N/A'}</div><div class="appl">Applicant ${r.a||'not available'}</div></td><td>Patent</td><td>${r.c.replace(' ','<br>')}</td><td>${r.s||'N/A'}</td><td>${r.r||'N/A'}</td><td>${r.n||'N/A'}</td><td>%${r.d}</td><td>${icons(r.id)}</td></tr>`).join('');
+  return shell('Patent Valuations', `<h1>Patent Valuations</h1><p class="sub">Royalty rate, discount rate and NPV for every patent and invention you are assessing.</p><div class="bar"><div class="search">Search by patent #, title, applicant, inventor, type or score...</div><span class="btn">Filters</span><span class="btn">Export Excel (7)</span></div><div class="showing">Showing <b>7</b> of <b>7</b> valuations</div><table><tr><th>PATENT TITLE</th><th>TYPE</th><th>CREATED</th><th>PATENT SCORE</th><th>ROYALTY RATE</th><th>NPV SCORE</th><th>DONE</th><th>ACTIONS</th></tr>${tr}</table>`);
+}
+function listB(){
+  const bars = r => Array.from({length:8},(_,i)=> isDone(r)||i<r.st-1?'<i class="f"></i>':i===r.st-1?'<i class="a"></i>':'<i></i>').join('');
+  const tr = rows.map(r=>{
+    const done=isDone(r), chip = done?'<span class="chip done">Done</span>':r.d===0?'<span class="chip new">Not started</span>':'<span class="chip prog">In progress</span>';
+    const prog = `<div>${done?'All 8 steps':`Step ${r.st} of 8 · ${STEPS[r.st-1].replace(/ \(.*\)/,'')}`}</div><div class="steps">${bars(r)}</div>${r.m?`<div class="need">${r.m} required answer${r.m>1?'s':''} missing</div>`:''}`;
+    const res = done?`<div>${r.n}</div><div class="appl">Score ${r.s.replace('/100','')} · Royalty ${r.r.replace('%','')}%</div>`:'<span class="muted">Shown when done</span>';
+    const act = done?'<span class="btn small">View result</span>':`<span class="btn small primary clk" data-open="${r.id}">Continue</span>`;
+    return `<tr class="clk" data-row="${r.id}"><td><div class="title plain">${r.t||'Untitled valuation'}</div><div class="appl">${r.a||'Applicant not added yet'}</div></td><td>${chip}</td><td>${prog}</td><td>${res}</td><td class="muted" style="white-space:nowrap">${new Date(r.c.slice(0,10)).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}</td><td>${act}</td></tr>`;}).join('');
+  return shell('Patent Valuations', `<h1>Patent Valuations</h1><p class="sub">Royalty rate, discount rate and NPV for every patent and invention you are assessing.</p><div class="banner"><div class="grow"><b>5 valuations are not finished.</b> The last one you worked on is at step 4 of 8.</div><span class="btn small primary clk" data-open="2">Continue where you left off</span></div><div class="bar"><div class="search">Search by patent #, title, applicant or inventor...</div><span class="btn">☰ Filters</span><span class="btn">Export Excel</span></div><div class="tabs"><span class="on">All 7</span><span>In progress 4</span><span>Not started 1</span><span>Done 2</span></div><table><tr><th>PATENT</th><th>STATUS</th><th>PROGRESS</th><th>RESULT</th><th class="sorted">UPDATED<span class="s">↓</span></th><th></th></tr>${tr}</table>`);
+}
+let field = '';
+function form(id){
+  const r = rows.find(x=>x.id===id);
+  if(!r.target) return shell('Patent Valuations', `<div class="card"><h1>${r.t||'Untitled valuation'}</h1><p class="sub">This valuation is not part of the task. Go back and find the one named in the task.</p><span class="btn clk" data-back>Back to the list</span></div>`);
+  const answered = field?7:6;
+  const count = V==='b'
+    ? (field?'7 of 7 answered':`6 of 7 answered · <a class="clk" data-jump>1 missing: Application field ↓</a>`)
+    : `${answered}/7 questions answered`;
+  const flag = V==='b' && !field;
+  const opts = ['','Consumer appliances','Industrial automation','Medical devices','Automotive'].map(o=>`<option value="${o}" ${o===field?'selected':''}>${o||(V==='b'?'Choose an application field':'')}</option>`).join('');
+  const stepper = STEPS.map((n,i)=>`<div class="${i===0?'on':''}">${n}</div>`).join('');
+  return shell('Patent Valuations', `<div class="card"><div class="formhead"><h1>Calculate Your Patent Value</h1><div class="row"><span class="btn clk" data-back>Back</span><span class="btn primary clk" data-next>Save &amp; continue</span></div></div><div class="stepper">${stepper}</div><div id="msg"></div><div class="count">${count}</div>
+  <label>Patent Title</label><div class="field">${r.t}</div>
+  <label>Patent Applicant Names</label><div class="field">${r.a} [DE]</div>
+  <label>Patent Priority Date <span class="req">*</span></label><div class="field">13/03/2020<span>▦</span></div>
+  <label>Patent Inventor Names</label><div class="field">Inventor A, Inventor B</div>
+  <label>Patent Type <span class="req">*</span></label><div class="field">Patent<span>▾</span></div>
+  <label>Select the application field of the patent (Potential Customer Segment) <span class="req">*</span></label><div class="row"><select id="af" class="field ${flag?'flag empty':''}">${opts}</select><span class="btn">Run AI ✦</span></div>${flag?'<div class="hint">Required before step 2. Choose one, or let AI suggest it (uses AI credits).</div>':''}
+  <label>Has your patent been granted in any country or system such as EPC / Unitary Patent? <span class="req">*</span></label><div class="field">Yes<span>▾</span></div>
+  <div class="auto"><span class="tag">AUTOMATICALLY FILLED</span><div>A grant is recorded for the valued application EP00000000 (European Patent, granted 2025-08-06).</div></div>
+  <label>The countries in which the patent has been granted <span class="req">*</span></label><div class="field">European Patent<span>▾</span></div>
+  <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:22px"><span class="btn clk" data-back>Back</span><span class="btn primary clk" data-next>${V==='b'?'Save &amp; continue':'Next'}</span></div></div>`);
+}
+const done = () => shell('Patent Valuations', `<div class="endscr"><h1>Step 2 of 8: Questionnaire</h1><p class="sub">You reached step 2. That is the end of this task.</p></div>`);
+let view = ['list'];
+function render(){
+  const [v,id] = view;
+  app.innerHTML = v==='list' ? (V==='b'?listB():listA()) : v==='form' ? form(id) : done();
+  window.scrollTo(0,0);
+  if(v==='form' && V==='b' && view[2]==='jump') setTimeout(jump,150);
+}
+function jump(){ const el=document.getElementById('af'); if(!el) return; el.scrollIntoView({block:'center',behavior:'smooth'}); el.classList.add('flash'); el.focus(); }
+app.addEventListener('click', e=>{
+  const o=e.target.closest('[data-open]');
+  if(o){ e.stopPropagation(); const id=+o.dataset.open; ev('open',{id, from:o.textContent.trim()||'edit-icon'}); view=['form',id, V==='b'?'jump':'']; return render(); }
+  const row=e.target.closest('[data-row]');
+  if(row && V==='b'){ const id=+row.dataset.row; if(!isDone(rows.find(r=>r.id===id))){ ev('open',{id,from:'row'}); view=['form',id,'jump']; return render(); } }
+  if(e.target.closest('[data-back]')){ ev('back'); view=['list']; return render(); }
+  if(e.target.closest('[data-jump]')){ ev('counter-jump'); return jump(); }
+  if(e.target.closest('[data-next]')){
+    if(!field){ ev('next-blocked'); if(V==='b'){ jump(); } /* variant A: nothing happens (Yağmur, 18.12) */ return; }
+    ev('step-2-reached'); view=['done']; return render();
+  }
+  ev('click',{on:(e.target.textContent||'').trim().slice(0,30)});
+});
+app.addEventListener('change', e=>{ if(e.target.id==='af'){ field=e.target.value; view[2]=''; ev('field-set',{value:field}); const keep=window.scrollY; render(); window.scrollTo(0,keep); } });
+ev('start',{variant:V}); render();
+</script></body></html>
