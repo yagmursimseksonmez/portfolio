@@ -9,12 +9,25 @@ select.field{appearance:none;width:100%;font:inherit;cursor:pointer}
 .endscr{max-width:520px;margin:120px auto;text-align:center}.endscr h1{margin-bottom:10px}
 .flash{animation:flash 1.2s ease 2}@keyframes flash{50%{box-shadow:0 0 0 8px rgba(240,195,109,.55)}}
 tr.clk:hover td{background:#fafbfc}
-</style></head><body><div id="app"></div>
+body.testing{padding-top:68px}
+#tb{position:fixed;top:0;left:0;right:0;z-index:50;background:#1d2433;color:#fff;display:none;align-items:center;gap:16px;padding:12px 24px;font-size:14px;min-height:44px}
+#tb b{font-weight:600;white-space:nowrap}#tb .grow{flex:1}#tb input{font:inherit;width:80px;height:34px;border-radius:8px;border:0;padding:0 10px}
+#tb .tbtn{height:34px;padding:0 14px;border-radius:8px;border:0;background:#ffd100;color:#202020;font:inherit;font-weight:600;cursor:pointer}
+#tb .skip{color:#c9ced8;font-size:12px;cursor:pointer;text-decoration:underline;white-space:nowrap}
+#ov{position:fixed;inset:0;z-index:60;background:rgba(246,247,249,.98);display:none;overflow:auto}
+#ov .box{max-width:620px;margin:60px auto;background:#fff;border:1px solid var(--line);border-radius:16px;padding:32px 36px;font-size:14px}
+#ov h1{font-size:22px;margin:0 0 12px}#ov p{color:var(--ink-2);margin:0 0 12px;line-height:1.55}
+#ov .q{margin:22px 0 8px;font-weight:500;color:var(--ink)}#ov textarea{width:100%;min-height:70px;font:inherit;border:1px solid var(--line);border-radius:8px;padding:10px}
+#ov .opts{display:flex;flex-wrap:wrap;gap:8px}#ov .opts label{margin:0;display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:99px;padding:6px 12px;cursor:pointer;color:var(--ink)}
+#ov .go{margin-top:24px;height:42px;padding:0 20px;border-radius:8px;border:0;background:var(--green);color:#fff;font:inherit;font-weight:600;cursor:pointer}
+#ov .err{color:#b42318;font-size:12px;margin-top:8px;display:none}
+
+</style></head><body><div id="tb"></div><div id="ov"></div><div id="app"></div>
 <script>
 // Dummy data only. ?v=a = current design, ?v=b = redesign.
 const V = new URLSearchParams(location.search).get('v') === 'b' ? 'b' : 'a';
 const log = []; const t0 = Date.now();
-const ev = (name, data={}) => { log.push({t: Date.now()-t0, name, ...data}); try { localStorage.setItem('proto-log-'+V, JSON.stringify(log)); } catch(e){} };
+const ev = (name, data={}) => { log.push({t: Date.now()-t0, name, ...data}); if(window.onEv) window.onEv(name); };
 const SIDE = ['Dashboard','Portfolio','Patent Valuations','Go/Not Go Analysis','Commercialization','CRM','Patent Pitch','Reports'];
 const STEPS = ['Patent Information','Questionnaire','Quantitative DD (DD-1)','Qualitative DD (DD-2)','Business Strategy (DD-3)','Risk Assessment','Financial Assessment','Valuation Report'];
 const rows = [
@@ -68,7 +81,7 @@ function form(id){
   <label>The countries in which the patent has been granted <span class="req">*</span></label><div class="field">European Patent<span>▾</span></div>
   <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:22px"><span class="btn clk" data-back>Back</span><span class="btn primary clk" data-next>${V==='b'?'Save &amp; continue':'Next'}</span></div></div>`);
 }
-const done = () => shell('Patent Valuations', `<div class="endscr"><h1>Step 2 of 8: Questionnaire</h1><p class="sub">You reached step 2. That is the end of this task.</p></div>`);
+const done = () => shell('Patent Valuations', `<div class="endscr"><h1>Step 2 of 8: Questionnaire</h1><p class="sub">You reached step 2.</p></div>`);
 let view = ['list'];
 function render(){
   const [v,id] = view;
@@ -91,5 +104,45 @@ app.addEventListener('click', e=>{
   ev('click',{on:(e.target.textContent||'').trim().slice(0,30)});
 });
 app.addEventListener('change', e=>{ if(e.target.id==='af'){ field=e.target.value; view[2]=''; ev('field-set',{value:field}); const keep=window.scrollY; render(); window.scrollTo(0,keep); } });
-ev('start',{variant:V}); render();
+ev('start',{variant:V});
+// ---------- Test flow (unmoderated task test). Results go to a Google Form. ----------
+const FORM='https://docs.google.com/forms/d/e/1FAIpQLScilrJtnyfTF_Fh0OGScZoNHYGfRFACMnA28E-B-Mci7INwRw/formResponse', ENTRY='entry.1945687555';
+const NOTEST = new URLSearchParams(location.search).has('notest');
+const tb=document.getElementById('tb'), ov=document.getElementById('ov');
+const R={variant:V, test:new URLSearchParams(location.search).has('dry'), screen:innerWidth+'x'+innerHeight};
+let T='intro', ts=0;
+const show=(el,html)=>{el.innerHTML=html; el.style.display=html?(el===tb?'flex':'block'):'none';};
+function intro(){ show(ov,`<div class="box"><h1>Thank you for helping!</h1>
+<p>Imagine you work with an online tool that calculates what a patent is worth. A valuation has 8 steps. You started some valuations earlier.</p>
+<p>You will do <b>2 short tasks</b> and answer <b>3 questions</b>. It takes about 5 minutes. All names and numbers are made up.</p>
+<p>There are no wrong answers. We are testing the tool, not you. Please work as you normally would.</p>
+<button class="go" id="go">Start task 1</button></div>`); document.getElementById('go').onclick=t1; }
+function t1(){ T='t1'; show(ov,''); document.body.classList.add('testing'); view=['list']; field=''; render(); ts=Date.now(); ev('task1-start');
+ show(tb,`<b>Task 1 of 2</b><span class="grow">Look at the list. How many valuations are finished?</span><input id="a1" type="number" min="0" placeholder="Number"><button class="tbtn" id="n1">Next</button>`);
+ document.getElementById('n1').onclick=()=>{ const v=document.getElementById('a1').value.trim(); if(!v) return document.getElementById('a1').focus();
+  R.t1_answer=+v; R.t1_correct=(+v===2); R.t1_seconds=Math.round((Date.now()-ts)/100)/10; ev('task1-done'); t1b(); }; }
+function t1b(){ show(tb,''); show(ov,`<div class="box"><p class="q">How did you decide if a valuation was finished?</p><textarea id="h1"></textarea><button class="go" id="go">Start task 2</button></div>`);
+ document.getElementById('go').onclick=()=>{ R.t1_how=document.getElementById('h1').value.trim(); t2(); }; }
+function t2(){ T='t2'; show(ov,''); view=['list']; field=''; render(); ts=Date.now(); R._from=log.length; ev('task2-start');
+ show(tb,`<b>Task 2 of 2</b><span class="grow">Your valuation of the “Capacitive sensor for drip coffee machines” is not finished. Continue it until you reach step 2.</span><span class="skip" id="sk">I can’t do this</span>`);
+ document.getElementById('sk').onclick=()=>finish2(false); }
+function finish2(ok){ if(T!=='t2') return; T='q'; R.t2_success=ok; R.t2_seconds=Math.round((Date.now()-ts)/100)/10;
+ const part=log.slice(R._from); R.t2_blocked_next=part.filter(e=>e.name==='next-blocked').length; R.t2_opened_wrong=part.filter(e=>e.name==='open'&&e.id!==5).length; R.t2_first_open=(part.find(e=>e.name==='open')||{}).from||null; delete R._from;
+ setTimeout(questions, ok?1400:0); }
+window.onEv=n=>{ if(n==='step-2-reached'&&T==='t2') finish2(true); };
+function questions(){ show(tb,''); const o=(name,arr)=>`<div class="opts">${arr.map(x=>`<label><input type="radio" name="${name}" value="${x}">${x}</label>`).join('')}</div>`;
+ show(ov,`<div class="box"><h1>Last 3 questions</h1>
+<p class="q">1. Before you opened it, how finished did you think the drip coffee machine valuation was?</p>${o('q1',['Not at all','A little','About half','Almost done','Done'])}
+<p class="q">2. How easy was it to find what was missing? (1 = very hard, 5 = very easy)</p>${o('q2',['1','2','3','4','5'])}
+<p class="q">3. Was anything confusing? (optional)</p><textarea id="q3"></textarea>
+<button class="go" id="go">Send my answers</button><div class="err" id="er">Please answer questions 1 and 2.</div></div>`);
+ document.getElementById('go').onclick=send; }
+async function send(){ const g=n=>(document.querySelector(`input[name=${n}]:checked`)||{}).value;
+ if(!g('q1')||!g('q2')){ document.getElementById('er').style.display='block'; return; }
+ R.q1_thought_finished=g('q1'); R.q2_ease=+g('q2'); R.q3_confusing=document.getElementById('q3').value.trim(); R.total_seconds=Math.round((Date.now()-t0)/1000);
+ R.log=log.map(e=>[Math.round(e.t/100)/10,e.name,e.id||e.from||e.value||''].filter(x=>x!=='').join(':')).join(' ');
+ document.getElementById('go').disabled=true; document.getElementById('go').textContent='Sending…';
+ try{ await fetch(FORM,{method:'POST',mode:'no-cors',body:new URLSearchParams({[ENTRY]:JSON.stringify(R)})}); window.__sent=R; }catch(e){ window.__sendError=String(e); }
+ T='end'; show(ov,`<div class="box"><h1>Thank you!</h1><p>Your answers were sent. You can close this page now.</p></div>`); }
+if(NOTEST){ render(); } else { render(); intro(); }
 </script></body></html>
