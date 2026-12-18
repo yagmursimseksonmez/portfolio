@@ -120,14 +120,14 @@ function intro(){ show(ov,`<div class="box"><h1>Thank you for helping!</h1>
 function t1(){ T='t1'; show(ov,''); document.body.classList.add('testing'); view=['list']; field=''; render(); ts=Date.now(); ev('task1-start');
  show(tb,`<b>Task 1 of 2</b><span class="grow">Look at the list. How many valuations are finished?</span><input id="a1" type="number" min="0" placeholder="Number"><button class="tbtn" id="n1">Next</button>`);
  document.getElementById('n1').onclick=()=>{ const v=document.getElementById('a1').value.trim(); if(!v) return document.getElementById('a1').focus();
-  R.t1_answer=+v; R.t1_correct=(+v===2); R.t1_seconds=Math.round((Date.now()-ts)/100)/10; ev('task1-done'); t1b(); }; }
+  R.t1_clicks=log.filter(e=>e.name==='click').length; R.t1_answer=+v; R.t1_correct=(+v===2); R.t1_seconds=Math.round((Date.now()-ts)/100)/10; ev('task1-done'); t1b(); }; }
 function t1b(){ show(tb,''); show(ov,`<div class="box"><p class="q">How did you decide if a valuation was finished?</p><textarea id="h1"></textarea><button class="go" id="go">Start task 2</button></div>`);
  document.getElementById('go').onclick=()=>{ R.t1_how=document.getElementById('h1').value.trim(); t2(); }; }
 function t2(){ T='t2'; show(ov,''); view=['list']; field=''; render(); ts=Date.now(); R._from=log.length; ev('task2-start');
  show(tb,`<b>Task 2 of 2</b><span class="grow">Your valuation of the “Capacitive sensor for drip coffee machines” is not finished. Continue it until you reach step 2.</span><span class="skip" id="sk">I can’t do this</span>`);
  document.getElementById('sk').onclick=()=>finish2(false); }
 function finish2(ok){ if(T!=='t2') return; T='q'; R.t2_success=ok; R.t2_seconds=Math.round((Date.now()-ts)/100)/10;
- const part=log.slice(R._from); R.t2_blocked_next=part.filter(e=>e.name==='next-blocked').length; R.t2_opened_wrong=part.filter(e=>e.name==='open'&&e.id!==5).length; R.t2_first_open=(part.find(e=>e.name==='open')||{}).from||null; delete R._from;
+ const part=log.slice(R._from); R.t2_blocked_next=part.filter(e=>e.name==='next-blocked').length; R.t2_opened_wrong=part.filter(e=>e.name==='open'&&e.id!==5).length; R.t2_first_open=(part.find(e=>e.name==='open')||{}).from||null; const st=(part.find(e=>e.name==='task2-start')||{}).t||0, f5=part.find(e=>e.name==='open'&&e.id===5), f1=part.find(e=>e.name==='task1-done'); R.t2_find_seconds=f5?Math.round((f5.t-st)/100)/10:null; R.t2_fix_seconds=f5?Math.round((Date.now()-t0-f5.t)/100)/10:null; R.t2_clicks=part.filter(e=>e.name==='click').length; delete R._from;
  setTimeout(questions, ok?1400:0); }
 window.onEv=n=>{ if(n==='step-2-reached'&&T==='t2') finish2(true); };
 function questions(){ show(tb,''); const o=(name,arr)=>`<div class="opts">${arr.map(x=>`<label><input type="radio" name="${name}" value="${x}">${x}</label>`).join('')}</div>`;
