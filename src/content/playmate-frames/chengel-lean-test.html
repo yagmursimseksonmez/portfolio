@@ -1,0 +1,20 @@
+<div class="pml pml-sec">
+  <div class="pml-sec-h"><span class="pml-n">13</span><span class="pml-t">Test · grid size</span></div>
+  <h2>With a smaller grid, players left half as many puzzles mid-way.</h2>
+  <div class="pml-dec">
+    <div>
+      <p class="pml-say" style="margin-top: 0">The screens above show the first puzzle, a small 6×4 tutorial. Every puzzle after it used a 9×11 grid, and that is where players left. Goal: fewer players dropping out of a puzzle. We split players at random in the live app. Half kept the 9×11 grid, half got a smaller 7×9 grid. I set the question with the developer, and he set up the split.</p>
+      <div class="pml-proof" style="margin-top: clamp(20px, 2.4cqw, 32px)">
+        <div><b>8%</b><span>of puzzles started on 7×9 were left mid-way. On 9×11 it was 18%.</span></div>
+        <div><b>77%</b><span>of puzzles started on 7×9 were finished. On 9×11 it was 70%.</span></div>
+        <div><b>~110</b><span>players on iOS and Android, 14–22 Dec 2026, from the app’s own analytics.</span></div>
+      </div>
+      <span class="pml-lab">What it does not show yet</span>
+      <p class="pml-say">Whether players come back to the app more often. We counted puzzles, a resumed puzzle counts as a new start, and the sample is small with no significance test. I read it as a clear direction, and the test keeps running.</p>
+    </div>
+    <div class="pml-pair" style="width: min(100%, 520px)">
+      <div><span class="pml-cap">Before: 9×11</span><div class="pml-phone"><img src="/images/chengel-light-puzzle-9x11.webp" alt="A 9×11 puzzle in the live app, A1 German with Turkish clues, in light mode: a large grid of small cells above the keyboard" width="780" height="1594" loading="lazy" decoding="async"></div></div>
+      <div><span class="pml-cap">Test: 7×9</span><div class="pml-phone"><img src="/images/chengel-light-puzzle-7x9.webp" alt="A 7×9 puzzle in the live app, A1 German, in light mode: fewer, larger cells, solved words in green, and the keyboard" width="780" height="1602" loading="lazy" decoding="async"></div></div>
+    </div>
+  </div>
+</div>

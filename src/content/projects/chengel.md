@@ -22,7 +22,7 @@ hero:
     - { label: Situation, title: 'Word apps feel like homework', text: 'Lists and flash cards work, but they feel like studying. I wanted learning words to feel like a game you already know.' }
     - { label: Task, title: 'Designer, with one iOS developer', text: 'I designed the app, the design system, the icons and the illustrations. One iOS developer built it.' }
     - { label: Action, title: 'A crossword in my handwriting', text: 'I tried four keyboards in light and dark. I chose tonal keys over outlined ones, so the puzzle stays louder than the keys.' }
-    - { label: Result, title: 'Built in 3 weeks, now on the App Store', text: 'It was designed and built Oct 1–20, 2026. Every text pair passes 4.5:1 contrast, and the key letters stay at 8.4:1 in light and 6.8:1 in dark. It has not been tested with learners yet.' }
+    - { label: Result, title: 'Built in 3 weeks, now on the App Store', text: 'It was designed and built Oct 1–20, 2026. Every text pair passes 4.5:1 contrast, and the key letters stay at 8.4:1 in light and 6.8:1 in dark. In a test with about 110 players, a smaller 7×9 grid halved the puzzles left mid-way, from 18% to 8%.' }
   chips: [iOS, Design system, Light and dark]
 gallery:
   - label: Idea
@@ -49,6 +49,8 @@ gallery:
     frame: chengel-lean-light
   - label: Prototype
     frame: chengel-lean-prototype
+  - label: Test · grid size
+    frame: chengel-lean-test
   - label: Outcome
     frame: chengel-lean-outcome
 prototype:
