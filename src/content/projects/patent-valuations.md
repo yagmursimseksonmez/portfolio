@@ -1,6 +1,6 @@
 ---
 title: Patent valuations
-order: 7
+order: 2
 lean: true
 year: '2026 → now'
 tile: { cover: /images/tiles/patent-valuations.webp, when: '2026 → now · under NDA' }

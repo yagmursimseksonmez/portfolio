@@ -1,6 +1,6 @@
 ---
 title: PlayMate
-order: 4
+order: 5
 lean: true
 year: '2026'
 tabNote: 'Deepest UX research'

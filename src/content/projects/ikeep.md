@@ -1,6 +1,6 @@
 ---
 title: iKeep
-order: 3
+order: 4
 lean: true
 year: '2025 → 2026'
 tabNote: 'Redesign shipped in a week'

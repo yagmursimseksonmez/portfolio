@@ -1,6 +1,6 @@
 ---
 title: Kitbox
-order: 5
+order: 6
 lean: true
 year: 'Sep 2023 – Jan 2024'
 tabNote: 'First app · e-commerce from scratch'

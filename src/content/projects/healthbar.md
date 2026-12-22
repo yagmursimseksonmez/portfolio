@@ -1,6 +1,6 @@
 ---
 title: HealthBar
-order: 2
+order: 3
 lean: true
 year: '2026 → now'
 tabNote: 'Most complex work · research to App Store'

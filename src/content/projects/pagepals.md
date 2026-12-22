@@ -1,6 +1,6 @@
 ---
 title: PAGEPALS
-order: 6
+order: 7
 hidden: true
 year: '2026'
 tabNote: 'Web redesign · from survey to design system'
