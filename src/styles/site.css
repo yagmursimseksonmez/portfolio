@@ -146,9 +146,12 @@ nav h3 { white-space: nowrap; }
   .tile:nth-child(3) { --f: 0.62; left: calc(29.4cqw - var(--disc) / 2); top: min(var(--free), max(90px, var(--intro-h, 0px), var(--free) * 0.2)); }
   .tile:nth-child(4) { --f: 0.55; left: calc(10.9cqw - var(--disc) / 2); top: min(var(--free), max(90px, var(--intro-h, 0px), var(--free) * 0.85)); }
   .tile:nth-child(5) { --f: 0.36; left: calc(70cqw - var(--disc) / 2); top: var(--free); }
+  /* A sixth disc, the patent valuation case (2026-12-22): as small as Kitbox, low between the third and the first. */
+  .tile:nth-child(6) { --f: 0.36; left: calc(38cqw - var(--disc) / 2); top: var(--free); }
+  .tile:nth-child(6) h2 { white-space: nowrap; }
   /* (its summary would run past so small a disc: it starts higher, a little wider, over a taller fade) */
-  .tiles .tile:nth-child(5) p { top: calc(var(--disc) * 0.3); width: calc(var(--disc) * 0.84); font-size: 12px; }
-  .tile:nth-child(5) .tile-shot::after { background: linear-gradient(to top, rgba(22, 23, 22, 0.92) 0%, rgba(22, 23, 22, 0.86) 72%, rgba(22, 23, 22, 0) 100%); }
+  .tiles .tile:is(:nth-child(5), :nth-child(6)) p { top: calc(var(--disc) * 0.3); width: calc(var(--disc) * 0.84); font-size: 12px; }
+  .tile:is(:nth-child(5), :nth-child(6)) .tile-shot::after { background: linear-gradient(to top, rgba(22, 23, 22, 0.92) 0%, rgba(22, 23, 22, 0.86) 72%, rgba(22, 23, 22, 0) 100%); }
   /* … and in a window where even that runs past the disc, it does not show (site.js fitSummaries) */
   .tiles .tile.no-summary p, .tile.no-summary .tile-shot::after { opacity: 0 !important; }
   .tile-meta { white-space: nowrap; } /* (a small disc would break its year line in two; it may run a little past it) */
