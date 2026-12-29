@@ -50,6 +50,8 @@ gallery:
     frame: healthbar-lean-system
   - label: Design system · Components
     frame: healthbar-lean-components
+  - label: How I used AI
+    frame: healthbar-lean-ai
   - label: Outcome
     frame: healthbar-lean-outcome
 ---
