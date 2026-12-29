@@ -42,6 +42,8 @@ gallery:
     frame: ikeep-lean-compare
   - label: What I added
     frame: ikeep-lean-screens
+  - label: How I built it
+    frame: ikeep-lean-build
   - label: Decision · category symbols
     frame: ikeep-lean-decision
   - label: Outcome
