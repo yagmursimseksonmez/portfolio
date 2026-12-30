@@ -1,5 +1,5 @@
-// The phone covers for the homepage cards: the app's real screen in a phone, on the project's own colour, some with a
-// quiet motif from the case. Renders public/images/tiles/<id>.webp (600 x 600) with headless Chrome.
+// The phone covers for the homepage cards: the app's real screen in a phone, on one of the flat colours of the balls that
+// move through the title (site.js: yellow, light yellow, grey, and the title's white). Renders public/images/tiles/<id>.webp (600 x 600) with headless Chrome.
 // Run from the repo root: node tools/tiles/covers.mjs [id …] (Chrome starts through tools/chengel/cdp.mjs); with ids, only those.
 import fs from 'node:fs';
 import sharp from 'sharp';
@@ -8,16 +8,16 @@ import { launch } from '../chengel/cdp.mjs';
 const root = new URL('../../', import.meta.url).pathname;
 const img = (p) => `file://${root}public/images/${p}`;
 
-// Motifs are drawn in CSS so nothing of hers is redrawn: a crossword grid, pixels, court lines, password dots. iKeep sits on
-// the app's own cream.
+// Motifs (`motif`, none in use now) are drawn in CSS so nothing of hers is redrawn. The dark grey is left out: it disappears
+// on the page. Patent valuations is not made here.
 const covers = [
   // `island`: the screenshot has a status bar, so the phone gets its Dynamic Island over it.
-  { id: 'chengel', bg: '#b4c4e3', screen: 'chengel-dark-home.webp', motif: 'grid' },
-  { id: 'healthbar', bg: '#a66759', screen: 'healthbar-home-1.webp', motif: 'pixels', island: true },
-  { id: 'playmate', bg: '#ff6a2b', screen: 'pm-v4-home.webp', motif: 'court', island: true },
-  { id: 'ikeep', bg: '#f4f1ea', screen: 'ikeep21-all-light.webp', motif: 'dots', island: true },
-  // Kitbox: its home screen (cut from her board, notch included) on the brand's light green.
-  { id: 'kitbox', bg: '#7ccab4', screen: 'kitbox-scr-home.webp' },
+  { id: 'chengel', bg: '#ffd100', screen: 'chengel-dark-home.webp' },
+  { id: 'healthbar', bg: '#fafafa', screen: 'healthbar-home-1.webp', island: true },
+  { id: 'playmate', bg: '#fafafa', screen: 'pm-v4-home.webp', island: true },
+  { id: 'ikeep', bg: '#ffee32', screen: 'ikeep21-all-light.webp', island: true },
+  // Kitbox: its home screen (cut from her board, notch included).
+  { id: 'kitbox', bg: '#d6d6d6', screen: 'kitbox-scr-home.webp' },
 ];
 const only = process.argv.slice(2);
 
