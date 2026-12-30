@@ -17,7 +17,7 @@ hero:
   frame: pv-lean-cover
   kicker: Patent valuation tool · B2B web app · under NDA
   title: 'Which patent valuations are finished? The list could not say.'
-  lede: A B2B web app works out what a patent is worth through an 8-step form. Its list showed progress as “%12”, so people could not tell which valuations were finished. I redesigned the list and the form and tested both.
+  lede: 'A B2B web app that works out what a patent is worth. Its list showed progress as “%12”, so people could not tell which valuations were finished. I redesigned the list and the form, and tested them against the old version.'
 gallery:
   - label: Problem
     frame: pv-lean-problem
