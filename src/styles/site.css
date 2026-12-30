@@ -188,28 +188,6 @@ nav h3 { white-space: nowrap; }
 /* One result under the name of the case to open first (HealthBar), the proof that reads in the first 10 seconds. */
 .tile-proof { font-size: 14px; line-height: 1.35; color: var(--accent); text-wrap: balance; }
 
-/* The discs shine (her "bu balonları bir de sanki parlıyormuş gibi yapsana", 2026-12-30): each gives off light in its own
-   colour (--g), has a highlight at the top left and a shaded lower edge like a glossy ball, and now and then a glint runs
-   over it. The highlight stays off the middle, so the screens keep their colours. */
-.tile { --g: 250 250 250; --ga: 0.3; }
-.tile[href='/chengel/'] { --g: 255 209 0; --ga: 0.42; }
-.tile[href='/ikeep/'] { --g: 255 238 50; --ga: 0.36; }
-.tile[href='/patent-valuations/'] { --g: 214 214 214; --ga: 0.24; }
-.tile-shot { position: relative; box-shadow: 0 0 calc(var(--disc) * 0.05) rgb(var(--g) / calc(var(--ga) * 0.9)), 0 0 calc(var(--disc) * 0.2) rgb(var(--g) / var(--ga)); }
-.tile-shot::before { content: ''; position: absolute; inset: 0; z-index: 1; border-radius: 50%; pointer-events: none;
-  background:
-    linear-gradient(115deg, transparent 42%, rgba(255, 255, 255, 0.5) 50%, transparent 58%) 160% 0 / 300% 100% no-repeat,
-    radial-gradient(ellipse 30% 15% at 27% 15%, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0) 100%),
-    radial-gradient(circle at 36% 30%, transparent 56%, rgba(0, 0, 0, 0.3) 100%);
-  box-shadow: inset 0 0 calc(var(--disc) * 0.035) rgba(255, 255, 255, 0.55), inset calc(var(--disc) * 0.012) calc(var(--disc) * 0.016) calc(var(--disc) * 0.03) rgba(255, 255, 255, 0.7); }
-@media (prefers-reduced-motion: no-preference) {
-  .tile-shot::before { animation: disc-glint 9s ease-in-out calc(var(--k) * 1.4s + 1s) infinite; }
-}
-@keyframes disc-glint {
-  0% { background-position: 160% 0, 0 0, 0 0; }
-  18%, 100% { background-position: -60% 0, 0 0, 0 0; }
-}
-
 /* ------------------------------------------------------------------ AI band */
 /* Below the cards and set apart from them (no picture, a rule above), so it never reads as a fifth project. */
 .ai-band { margin: 28px var(--pad) 0; padding: 36px 0 56px; border-top: 1px solid hsla(0, 0%, 100%, 0.14); }
