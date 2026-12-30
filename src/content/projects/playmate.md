@@ -51,7 +51,7 @@ gallery:
     frame: playmate-lean-wireframes
   - label: Usability testing
     frame: playmate-lean-testing
-  - label: Testing round 1
+  - label: Testing the wireframes
     frame: playmate-lean-round1
   - label: Decision · no-shows
     frame: playmate-lean-decision

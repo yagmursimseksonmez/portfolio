@@ -248,7 +248,7 @@
 .work figure.pmx.is-lean .pml-kit-h i { color: var(--accent); font-size: 14px; font-style: normal; font-weight: 700; }
 .work figure.pmx.is-lean .pml-kit-h b { color: var(--l-fg); font-size: clamp(17px, 1.4cqw, 20px); }
 .work figure.pmx.is-lean .pml-kit-h span { font-size: 15px; color: var(--l-2); }
-.work figure.pmx.is-lean .pml-kit { columns: var(--n, 3); column-gap: clamp(16px, 2cqw, 32px); margin-top: 12px; padding: clamp(16px, 2.6cqw, 36px) clamp(16px, 2.6cqw, 36px) 0; border-radius: clamp(14px, 1.8cqw, 24px); background: var(--bg, #1b1613); }
+.work figure.pmx.is-lean .pml-kit { columns: var(--n, 3); column-gap: clamp(16px, 2cqw, 32px); margin-top: 12px; padding: clamp(16px, 2.6cqw, 36px); border-radius: clamp(14px, 1.8cqw, 24px); background: var(--bg, #1b1613); }
 .work figure.pmx.is-lean .pml-kit > div { display: block; margin: 0 0 clamp(16px, 2.6cqw, 36px); break-inside: avoid; }
 .work figure.pmx.is-lean .pml-kit > div > span { display: block; margin-bottom: 8px; font-size: 13px; line-height: 1.35; color: var(--cap, rgba(228, 242, 242, 0.72)); }
 
