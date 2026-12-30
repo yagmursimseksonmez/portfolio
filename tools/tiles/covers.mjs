@@ -14,7 +14,7 @@ const covers = [
   // `island`: the screenshot has a status bar, so the phone gets its Dynamic Island over it.
   { id: 'chengel', bg: '#b4c4e3', screen: 'chengel-dark-home.webp', motif: 'grid' },
   { id: 'healthbar', bg: '#a66759', screen: 'healthbar-home-1.webp', motif: 'pixels', island: true },
-  { id: 'playmate', bg: '#d0c78b', screen: 'playmate-app-home-1.webp', motif: 'court' },
+  { id: 'playmate', bg: '#ff6a2b', screen: 'pm-v4-home.webp', motif: 'court', island: true },
   { id: 'ikeep', bg: '#f4f1ea', screen: 'ikeep21-all-light.webp', motif: 'dots', island: true },
   // Kitbox: its home screen (cut from her board, notch included) on the brand's light green.
   { id: 'kitbox', bg: '#7ccab4', screen: 'kitbox-scr-home.webp' },
