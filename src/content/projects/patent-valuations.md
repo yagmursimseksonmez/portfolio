@@ -25,16 +25,16 @@ gallery:
     frame: pv-lean-form
   - label: Hypothesis
     frame: pv-lean-hypothesis
-  - label: Research
-    frame: pv-lean-research
-  - label: North Star
-    frame: pv-lean-northstar
+  - label: Research and North Star
+    frame: pv-lean-background
   - label: Redesign
     frame: pv-lean-mvp
   - label: Measure
     frame: pv-lean-measure
   - label: Results
     frame: pv-lean-outcome
+  - label: How I used AI
+    frame: pv-lean-ai
   - label: Other work
     frame: pv-lean-others
 ---
