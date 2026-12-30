@@ -445,3 +445,10 @@
   .work figure.pmx.is-lean .pml-jm small { display: block; margin-bottom: 2px; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.8; }
   .work figure.pmx.is-lean .pml-jm > div > .pml-jm-f { padding: 10px 12px; background: var(--l-box); }
 }
+/* Kitbox: a sketch of the checkout left out beside the one chosen */
+.work figure.pmx.is-lean .pml-kb { display: grid; gap: 28px; align-content: start; }
+.work figure.pmx.is-lean .pml-kbr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; align-items: start; }
+.work figure.pmx.is-lean .pml-kbr p { display: flex; flex-direction: column; gap: 6px; min-height: 176px; margin: 0; padding: 12px 10px; border-radius: 16px; background: #f4f4f4; }
+.work figure.pmx.is-lean .pml-kbr i, .work figure.pmx.is-lean .pml-kbr b { display: block; padding: 8px 6px; border-radius: 6px; font-size: 13px; font-style: normal; line-height: 1.25; text-align: center; }
+.work figure.pmx.is-lean .pml-kbr i { background: #c3e6db; color: #1d3f35; }
+.work figure.pmx.is-lean .pml-kbr b { margin-top: auto; background: #397a67; color: #fff; font-weight: 600; }

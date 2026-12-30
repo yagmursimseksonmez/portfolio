@@ -37,6 +37,8 @@ gallery:
     frame: kitbox-lean-onboarding
   - label: Browse and pick
     frame: kitbox-lean-browse
+  - label: Decision · checkout
+    frame: kitbox-lean-decision
   - label: Checkout
     frame: kitbox-lean-checkout
   - label: Design system · foundations
