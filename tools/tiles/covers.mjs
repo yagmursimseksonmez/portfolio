@@ -8,14 +8,14 @@ import { launch } from '../chengel/cdp.mjs';
 const root = new URL('../../', import.meta.url).pathname;
 const img = (p) => `file://${root}public/images/${p}`;
 
-// Motifs (`motif`, none in use now) are drawn in CSS so nothing of hers is redrawn. The dark grey is only on Patent
-// valuations (not made here): on a small bubble it disappears on the page.
+// Motifs (`motif`, none in use now) are drawn in CSS so nothing of hers is redrawn. The dark grey is only on iKeep,
+// whose screen is light: on a smaller bubble it disappears on the page. Patent valuations is not made here.
 const covers = [
   // `island`: the screenshot has a status bar, so the phone gets its Dynamic Island over it.
   { id: 'chengel', bg: '#ffd100', screen: 'chengel-dark-home.webp' },
   { id: 'healthbar', bg: '#fafafa', screen: 'healthbar-home-1.webp', island: true },
   { id: 'playmate', bg: '#fafafa', screen: 'pm-v4-home.webp', island: true },
-  { id: 'ikeep', bg: '#ffee32', screen: 'ikeep21-all-light.webp', island: true },
+  { id: 'ikeep', bg: '#333533', screen: 'ikeep21-all-light.webp', island: true },
   // Kitbox: its home screen (cut from her board, notch included).
   { id: 'kitbox', bg: '#d6d6d6', screen: 'kitbox-scr-home.webp' },
 ];
