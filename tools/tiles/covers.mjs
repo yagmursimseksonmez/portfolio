@@ -8,8 +8,8 @@ import { launch } from '../chengel/cdp.mjs';
 const root = new URL('../../', import.meta.url).pathname;
 const img = (p) => `file://${root}public/images/${p}`;
 
-// Motifs (`motif`, none in use now) are drawn in CSS so nothing of hers is redrawn. The dark grey is left out: it disappears
-// on the page. Patent valuations is not made here.
+// Motifs (`motif`, none in use now) are drawn in CSS so nothing of hers is redrawn. The dark grey is only on Patent
+// valuations (not made here): on a small bubble it disappears on the page.
 const covers = [
   // `island`: the screenshot has a status bar, so the phone gets its Dynamic Island over it.
   { id: 'chengel', bg: '#ffd100', screen: 'chengel-dark-home.webp' },
